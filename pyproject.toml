@@ -63,7 +63,7 @@ addopts = ["--import-mode=importlib"]
 filterwarnings = ["error"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "scripts"]
 typeCheckingMode = "strict"
 # Check against the oldest supported version, whichever Python runs Pyright.
 pythonVersion = "3.11"
