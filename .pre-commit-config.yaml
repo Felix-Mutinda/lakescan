@@ -36,8 +36,8 @@ repos:
         always_run: true
 
       - id: pytest
-        name: pytest
-        entry: uv run --locked pytest
+        name: pytest with coverage
+        entry: uv run --locked pytest --cov
         language: unsupported
         pass_filenames: false
         always_run: true
