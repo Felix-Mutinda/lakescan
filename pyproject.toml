@@ -31,6 +31,7 @@ dev = [
     "pyarrow-stubs>=20.0.0.20260819",
     "pyright[nodejs]>=1.1.414",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
 ]
 
@@ -74,6 +75,16 @@ testpaths = ["tests"]
 strict = true
 addopts = ["--import-mode=importlib"]
 filterwarnings = ["error"]
+
+# Used by `pytest --cov`. A plain `pytest` run, such as for one file, skips coverage.
+[tool.coverage.run]
+source = ["lakescan"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+# To leave a line out, mark it `# pragma: no cover` and say why.
+fail_under = 100
 
 [tool.pyright]
 include = ["src", "tests", "scripts"]

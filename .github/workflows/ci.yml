@@ -82,8 +82,8 @@ jobs:
           "import os, platform; v = platform.python_version(); print(v);
           assert v.startswith(os.environ['EXPECTED_PYTHON'] + '.')"
 
-      - name: Test
-        run: uv run --locked pytest
+      - name: Test with coverage
+        run: uv run --locked pytest --cov
 
   build:
     runs-on: ubuntu-24.04
