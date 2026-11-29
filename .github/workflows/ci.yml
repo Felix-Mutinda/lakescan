@@ -41,3 +41,46 @@ jobs:
 
       - name: Check types
         run: uv run --locked pyright
+
+  test:
+    name: test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      # Let every combination finish, so one failure doesn't hide the others.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        # Windows is a development platform, so test the oldest and newest Python there.
+        include:
+          - os: windows-2025
+            python: "3.11"
+          - os: windows-2025
+            python: "3.14"
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+          # Overrides .python-version for this job.
+          python-version: ${{ matrix.python }}
+
+      - name: Check the lockfile and install dependencies
+        run: uv sync --locked
+
+      - name: Check the Python version in use
+        env:
+          EXPECTED_PYTHON: ${{ matrix.python }}
+        run: >-
+          uv run --locked python -c
+          "import os, platform; v = platform.python_version(); print(v);
+          assert v.startswith(os.environ['EXPECTED_PYTHON'] + '.')"
+
+      - name: Test
+        run: uv run --locked pytest
