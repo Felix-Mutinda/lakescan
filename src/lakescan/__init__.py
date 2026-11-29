@@ -2,6 +2,8 @@
 
 from importlib.metadata import version
 
-__all__ = ["__version__"]
+from lakescan.errors import LakescanError
+
+__all__ = ["LakescanError", "__version__"]
 
 __version__ = version("lakescan")
