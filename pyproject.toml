@@ -22,3 +22,31 @@ dependencies = []
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+# Code samples in the docs are sketches with hand-aligned comments.
+extend-exclude = ["*.md"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes: unused imports, undefined names
+    "I",   # isort: import order
+    "N",   # pep8-naming
+    "UP",  # pyupgrade: outdated syntax
+    "B",   # flake8-bugbear: likely bugs
+    "SIM", # flake8-simplify
+    "C4",  # flake8-comprehensions
+    "PT",  # flake8-pytest-style
+    "RUF", # Ruff's own rules
+]
