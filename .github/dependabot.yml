@@ -1,0 +1,23 @@
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Wait a week before adopting a new release, so a bad one has time to be found.
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # lakescan is a library: keep the oldest allowed version unless an update requires raising it.
+    versioning-strategy: "increase-if-necessary"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "build"
