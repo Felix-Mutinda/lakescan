@@ -55,6 +55,11 @@ where we go on to use it.
   provides pyarrow types.
 - Changing course is cheap: remove the development dependency and the related ignore comments.
 
+## Found since
+
+- 2026-11-29, the first scan: a second false alarm. The stubs reject `Schema.metadata`
+  (`dict[bytes, bytes]`) as the `metadata` argument of `pa.schema`. It's handled by rule 3.
+
 ## Review
 
 Revisit when a pyarrow release ships `py.typed`: remove `pyarrow-stubs` and the relaxed rules.

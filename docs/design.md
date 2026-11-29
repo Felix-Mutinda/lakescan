@@ -265,7 +265,7 @@ class ParquetReader:
             )
 ```
 
-Parquet stores **leaf** columns, so a struct field occupies several. `_leaves` maps each top-level field to its leaf indices, built once by walking the schema. Tests cover a struct, a list, and a flat column whose name contains a dot *(test: how `iter_batches` treats that name)*.
+Parquet stores **leaf** columns, so a struct field occupies several. `_leaves` maps each top-level field to its leaf indices, built once by walking the schema. Tests cover a struct, a list, and a flat column whose name contains a dot. On pyarrow 26.0.1, `iter_batches` given a flat column `a.b` also returns field `b` of a struct `a`, and it silently ignores unknown names. So the reader validates names first and re-selects the exact columns from each batch. The extra field is still read, which byte estimates must account for.
 
 `RowGroupStats` wraps `group.column(leaf).statistics` and returns min, max and null count per column. Whatever is unavailable is reported as unknown and recorded as a note.
 
