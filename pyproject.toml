@@ -26,6 +26,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pyright[nodejs]>=1.1.414",
+    "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
 
@@ -52,8 +53,16 @@ select = [
     "RUF", # Ruff's own rules
 ]
 
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+# Fail on unknown config keys or markers, duplicate test IDs and unexpected passes.
+strict = true
+addopts = ["--import-mode=importlib"]
+filterwarnings = ["error"]
+
 [tool.pyright]
-include = ["src"]
+include = ["src", "tests"]
 typeCheckingMode = "strict"
 # Check against the oldest supported version, whichever Python runs Pyright.
 pythonVersion = "3.11"
