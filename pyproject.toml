@@ -17,7 +17,9 @@ classifiers = [
     "Typing :: Typed",
 ]
 
-dependencies = []
+dependencies = [
+    "pyarrow>=26.0.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14"]
@@ -26,6 +28,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pre-commit>=4.7.0",
+    "pyarrow-stubs>=20.0.0.20260819",
     "pyright[nodejs]>=1.1.414",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
@@ -52,7 +55,16 @@ select = [
     "C4",  # flake8-comprehensions
     "PT",  # flake8-pytest-style
     "RUF", # Ruff's own rules
+    "TID", # flake8-tidy-imports, including the pyarrow ban below
 ]
+
+# pyarrow is banned by default. A module that needs it is added to per-file-ignores, so each
+# new use is a deliberate, reviewed change. See docs/adr/0001-typing-pyarrow.md.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"pyarrow".msg = "Only modules listed in per-file-ignores may import pyarrow."
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["TID251"]
 
 [tool.pytest]
 minversion = "9.0"
